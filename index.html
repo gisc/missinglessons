@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Three practical lessons in Git, the command line and Python project setup."><title>Missing Lessons</title><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Four short lessons in manners, Git, the command line and Python project setup."><title>Missing Lessons</title><style>
 .ml-shell {max-width: 760px; margin: 0 auto; color: var(--ds-ink); }
 .ml-index {display:grid; gap: 8px; margin: 20px 0 16px;}
 .ml-jump {background: var(--ds-raised); color: var(--ds-ink); text-align:left; display:grid; grid-template-columns: 28px minmax(0,1fr) 20px; align-items:center; gap:10px; width:100%; min-height:62px; padding:10px 12px; border:1px solid transparent; border-radius:8px; font:inherit; cursor:pointer;}
@@ -36,13 +36,59 @@
 .ml-lesson{margin-top:35px}.ml-shell .ml-intro{margin-bottom:16px}.ml-jump{text-decoration:none}.ml-refs a{color:var(--ds-ink);text-underline-offset:3px}.ml-back{display:inline-flex;align-items:center;margin-top:12px}.ml-shell a:focus-visible,.ml-shell summary:focus-visible{outline:2px solid var(--ds-ink);outline-offset:3px}
 @media(min-width:700px){.ml-shell{padding:36px;max-width:832px}.ml-shell h1{font-size:38px}}
 
+.ml-jump.ml-first {border-color:var(--ds-teal); background:var(--ds-page);}
+.ml-jump[aria-disabled='true'] {cursor:default; color:var(--ds-ink-2); border-color:var(--ds-hairline); background:transparent;}
+.ml-jump[aria-disabled='true']:hover {border-color:var(--ds-hairline);}
+.ml-jump[aria-disabled='true'] .ml-arrow {font:inherit;font-size:12px;}
+.ml-shell [hidden] {display:none !important;}
+.ml-gate {border:1px solid var(--ds-teal); padding:14px;}
+.ml-choices {display:grid; gap:8px; margin:12px 0;}
+.ml-choice,.ml-continue {min-height:44px; padding:9px 12px; border:1px solid var(--ds-hairline); border-radius:4px; background:var(--ds-raised); color:var(--ds-ink); font:inherit; font-weight:600; text-align:left; cursor:pointer;}
+.ml-choice:hover {border-color:var(--ds-teal);}
+.ml-choice[aria-pressed='true'] {border-color:var(--ds-ink);}
+.ml-choice:focus-visible,.ml-continue:focus-visible {outline:2px solid var(--ds-ink); outline-offset:2px;}
+.ml-continue {display:inline-flex; align-items:center; margin:12px 0 0; text-decoration:none;}
+.ml-gate-status:not(:empty),.ml-gate-note:not(:empty) {margin:10px 0;}
+@media (min-width:700px) {.ml-index .ml-first {grid-column:1/-1; min-height:62px;}}
 </style></head>
-<body><main class="ml-shell" id="top" tabindex="-1"><header><h1>Missing Lessons</h1><p class="ml-kicker">Developer basics · 3 short lessons</p><p>Learn the commands that help you find your files, save your work and run a Python project.</p></header><nav class="ml-index" aria-label="Lessons">
-<a class="ml-jump" href="#git"><span class="ml-num">01</span><span><strong>Git and GitHub</strong><small>Save a change and share it for review.</small></span><span aria-hidden="true" class="ml-arrow">↓</span></a>
-<a class="ml-jump" href="#terminal"><span class="ml-num">02</span><span><strong>Command line operations</strong><small>Find, copy and rename files from a terminal.</small></span><span aria-hidden="true" class="ml-arrow">↓</span></a>
-<a class="ml-jump" href="#python"><span class="ml-num">03</span><span><strong>env, venv and uv</strong><small>Set a value, isolate packages and run a Python project.</small></span><span aria-hidden="true" class="ml-arrow">↓</span></a>
+<body><main class="ml-shell" id="top" tabindex="-1"><header><h1>Missing Lessons</h1><p class="ml-kicker">Developer basics · 4 short lessons</p><p>Start with basic manners, then learn to save your work, find your files and run a Python project.</p></header><nav class="ml-index" aria-label="Lessons">
+<a class="ml-jump ml-first" href="#manners"><span class="ml-num">00</span><span><strong>Manners</strong><small>Start here. Pass the quick check to unlock Lessons 01–03.</small></span><span aria-hidden="true" class="ml-arrow">↓</span></a>
+<a class="ml-jump" data-lesson="git" aria-disabled="true" role="link"><span class="ml-num">01</span><span><strong>Git and GitHub</strong><small data-unlocked="Save a change and share it for review.">Locked until you pass Lesson 00.</small></span><span aria-hidden="true" class="ml-arrow">🔒</span></a>
+<a class="ml-jump" data-lesson="terminal" aria-disabled="true" role="link"><span class="ml-num">02</span><span><strong>Command line operations</strong><small data-unlocked="Find, copy and rename files from a terminal.">Locked until you pass Lesson 00.</small></span><span aria-hidden="true" class="ml-arrow">🔒</span></a>
+<a class="ml-jump" data-lesson="python" aria-disabled="true" role="link"><span class="ml-num">03</span><span><strong>env, venv and uv</strong><small data-unlocked="Set a value, isolate packages and run a Python project.">Locked until you pass Lesson 00.</small></span><span aria-hidden="true" class="ml-arrow">🔒</span></a>
 </nav>
-<section id="git" class="ml-lesson" tabindex="-1" aria-labelledby="git-title">
+<section id="manners" class="ml-lesson" tabindex="-1" aria-labelledby="manners-title">
+<p class="ml-kicker">Lesson 00 · Required</p>
+<h2 id="manners-title">Manners</h2>
+<p class="ml-intro">Basic manners make it easier for people to work with you. Be respectful, make clear requests and take responsibility when things go wrong.</p>
+<div class="ml-step">
+<h3>Ask, don&#x27;t demand</h3><p>Say what you need, what you tried and when you need help. Thank the person who helps.</p>
+<div class="ml-examples">
+<div class="ml-code"><div class="ml-label">Instead of</div><p>Fix this now.</p></div>
+<div class="ml-code"><div class="ml-label">Try</div><p>Could you look at this when you have a minute? I tried restarting it, but I still get the same error. Thanks.</p></div>
+</div></div>
+<div class="ml-step">
+<h3>Respect people&#x27;s time and work</h3><p>Let people finish. Ask before changing or sharing someone else&#x27;s work. Give credit when you use it.</p>
+<div class="ml-examples">
+<div class="ml-code"><div class="ml-label">Try</div><p>Can I use your example in the README? I&#x27;ll credit you.</p></div>
+</div></div>
+<div class="ml-step">
+<h3>Own your mistakes</h3><p>If you made a mistake, say what happened, apologise and say what you&#x27;ll do to fix it.</p>
+<div class="ml-examples">
+<div class="ml-code"><div class="ml-label">Try</div><p>I overwrote your changes. Sorry. I&#x27;ll restore them and check with you before editing again.</p></div>
+</div></div>
+<div class="ml-practice ml-gate"><h3>Check your understanding</h3>
+<p id="manners-question">A teammate&#x27;s code isn&#x27;t working for you. What should you say first?</p>
+<div class="ml-choices" id="manners-choices" role="group" aria-labelledby="manners-question">
+<button class="ml-choice" type="button" aria-pressed="false" data-correct="false">Your code is broken. Fix it now.</button>
+<button class="ml-choice" type="button" aria-pressed="false" data-correct="true">Could you help me check this? I followed the README and got this error. Thanks.</button>
+<button class="ml-choice" type="button" aria-pressed="false" data-correct="false">I&#x27;ll rewrite it and push my version without asking.</button>
+</div><p class="ml-gate-status" id="manners-status" role="status"></p>
+<p class="ml-gate-note" id="manners-note"></p>
+<a class="ml-continue" id="manners-continue" href="#git" hidden>Continue to Lesson 01 ↓</a>
+<noscript><p>Enable JavaScript to take the quick check and unlock Lessons 01–03.</p></noscript>
+</div></section>
+<section hidden id="git" class="ml-lesson" tabindex="-1" aria-labelledby="git-title">
 <p class="ml-kicker">Lesson 01</p>
 <h2 id="git-title">Git and GitHub</h2>
 <p class="ml-intro">Git records changes to files. GitHub hosts Git repositories online so people can share and review them. A repository is a project plus its history.</p>
@@ -81,7 +127,7 @@ git push -u origin add-notes</code></pre></div>
 <a href="https://git-scm.com/docs/gittutorial" target="_blank" rel="noopener noreferrer">Git tutorial</a>
 <a href="https://docs.github.com/en/get-started/using-github/hello-world" target="_blank" rel="noopener noreferrer">GitHub Hello World</a>
 </div></section>
-<section id="terminal" class="ml-lesson" tabindex="-1" aria-labelledby="terminal-title">
+<section hidden id="terminal" class="ml-lesson" tabindex="-1" aria-labelledby="terminal-title">
 <p class="ml-kicker">Lesson 02</p>
 <h2 id="terminal-title">Command line operations</h2>
 <p class="ml-intro">A terminal runs a shell that takes typed commands. Most file commands start in your current folder. Check where you are before moving or deleting anything.</p>
@@ -120,7 +166,7 @@ Get-Content greeting.txt</code></pre></div>
 <a href="https://www.gnu.org/software/coreutils/manual/html_node/index.html" target="_blank" rel="noopener noreferrer">GNU Coreutils manual</a>
 <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/set-location?view=powershell-7.5" target="_blank" rel="noopener noreferrer">PowerShell: Set-Location</a>
 </div></section>
-<section id="python" class="ml-lesson" tabindex="-1" aria-labelledby="python-title">
+<section hidden id="python" class="ml-lesson" tabindex="-1" aria-labelledby="python-title">
 <p class="ml-kicker">Lesson 03</p>
 <h2 id="python-title">env, venv and uv</h2>
 <p class="ml-intro">An environment variable is a setting your program can read. A virtual environment is a project-specific Python setup. uv can manage that setup and the project&#x27;s dependencies for you.</p>
@@ -167,4 +213,56 @@ uv run python -c &quot;import requests; print(&#x27;OK&#x27;)&quot;</code></pre>
 <a href="https://docs.python.org/3/library/venv.html" target="_blank" rel="noopener noreferrer">Python venv</a>
 <a href="https://docs.astral.sh/uv/guides/projects/" target="_blank" rel="noopener noreferrer">uv project guide</a>
 </div></section>
-<a class="ml-back" href="#top">Back to the lessons ↑</a></main></body></html>
+<a class="ml-back" href="#top">Back to the lessons ↑</a></main>
+<script>
+(() => {
+  const key = 'missinglessons.manners.pass.v1';
+  const cards = [...document.querySelectorAll('[data-lesson]')];
+  const choices = document.getElementById('manners-choices');
+  const status = document.getElementById('manners-status');
+  const note = document.getElementById('manners-note');
+  const next = document.getElementById('manners-continue');
+  let passed = false;
+  function unlock(moveFocus) {
+    passed = true;
+    for (const card of cards) {
+      const id = card.dataset.lesson;
+      card.href = '#' + id;
+      card.removeAttribute('aria-disabled');
+      const summary = card.querySelector('small');
+      summary.textContent = summary.dataset.unlocked;
+      card.querySelector('.ml-arrow').textContent = '↓';
+      document.getElementById(id).hidden = false;
+    }
+    document.querySelector('.ml-first small').textContent = 'Complete. Revisit anytime.';
+    document.querySelector('.ml-first .ml-arrow').textContent = '✓';
+    status.textContent = "That's right. You asked respectfully and gave your teammate something to check. Lessons 01\u201303 are now unlocked.";
+    choices.hidden = true;
+    next.hidden = false;
+    if (moveFocus) next.focus();
+  }
+  function checkHash() {
+    if (!passed && cards.some(card => location.hash === '#' + card.dataset.lesson)) {
+      history.replaceState(null, '', '#manners');
+      document.getElementById('manners').scrollIntoView();
+    }
+  }
+  try { if (localStorage.getItem(key) === 'yes') unlock(false); } catch {}
+  checkHash();
+  window.addEventListener('hashchange', checkHash);
+  choices.addEventListener('click', event => {
+    const choice = event.target.closest('button[data-correct]');
+    if (!choice || passed) return;
+    for (const button of choices.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button === choice));
+    if (choice.dataset.correct === 'true') {
+      try { localStorage.setItem(key, 'yes'); }
+      catch { note.textContent = 'Progress cannot be saved in this browser. You can continue on this page.'; }
+      unlock(true);
+    } else {
+      status.textContent = "Not quite. Explain what you tried and ask respectfully before changing anyone's work.";
+    }
+  });
+})();
+</script>
+</body></html>
+
