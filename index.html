@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Three practical lessons in Git, the command line and Python project setup."><title>Missing Lessons</title><style>
+.ml-shell {max-width: 760px; margin: 0 auto; color: var(--ds-ink); }
+.ml-index {display:grid; gap: 8px; margin: 20px 0 16px;}
+.ml-jump {background: var(--ds-raised); color: var(--ds-ink); text-align:left; display:grid; grid-template-columns: 28px minmax(0,1fr) 20px; align-items:center; gap:10px; width:100%; min-height:62px; padding:10px 12px; border:1px solid transparent; border-radius:8px; font:inherit; cursor:pointer;}
+.ml-jump:hover {border-color:var(--ds-teal);}
+.ml-jump:focus-visible,.ml-back:focus-visible,.ml-practice summary:focus-visible {outline: 2px solid var(--ds-ink); outline-offset:2px;}
+.ml-jump strong {font-weight:600; line-height:1.25; display:block;}
+.ml-jump small {font-size:13px; line-height:1.35; color:var(--ds-ink-2); display:block; margin-top:3px;}
+.ml-num,.ml-arrow {font-family:ui-monospace,monospace; font-size:13px;}
+.ml-arrow {text-align:center;}
+.ml-lesson {scroll-margin-top: 18px; outline-offset:5px;}
+.ml-shell h3,.ml-shell p {margin:0;}
+.ml-intro {max-width: 65ch;}
+.ml-step {margin: 16px 0; padding-top:14px; border-top:1px solid var(--ds-hairline); min-width:0;}
+.ml-step h3,.ml-practice h3 {font:inherit;font-size:16px;font-weight:600; margin-bottom:4px;}
+.ml-step p,.ml-practice p {line-height:1.55; max-width: 70ch;}
+.ml-examples {display:grid; gap:8px; margin: 9px 0;}
+.ml-code {min-width:0; padding:10px 12px; background:var(--ds-raised); border-left:3px solid var(--ds-teal); border-radius:4px;}
+.ml-label {color:var(--ds-ink-2); font-size:12px; line-height:1.35;font-weight:600;margin-bottom:5px;}
+.ml-code pre {margin:0; font: 13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace; white-space:pre-wrap;overflow-wrap:anywhere;}
+.ml-code code {font:inherit;}
+.ml-step .ml-result {color:var(--ds-ink-2);}
+.ml-practice {margin:14px 0 10px; border:1px solid var(--ds-hairline); border-radius:8px; padding:12px 12px 2px;}
+.ml-practice summary {font-weight:600; line-height:44px; cursor:pointer;width:max-content;max-width:100%;}
+.ml-practice details[open] {padding-bottom:10px;}
+.ml-refs {display:flex; flex-wrap:wrap; column-gap:16px;}
+.ml-refs a {min-height:44px; display:inline-flex; align-items:center;}
+.ml-back {color:var(--ds-ink); background:transparent; border:0; padding:0; font:inherit; font-weight:600; min-height:44px; cursor:pointer; text-decoration:underline;}
+@media (min-width: 700px) {.ml-index {grid-template-columns:repeat(3,minmax(0,1fr));} .ml-jump {align-items:start; min-height:84px; padding:13px 11px;}}
+
+
+:root{--ds-page:#faf9f8;--ds-ink:#312725;--ds-ink-2:#5b504e;--ds-raised:#f3efec;--ds-hairline:#e7e2df;--ds-teal:#73a89a}
+*{box-sizing:border-box} body{margin:0;background:var(--ds-page);font:15px/1.6 system-ui,sans-serif}
+.ml-shell{padding:24px;max-width:808px}.ml-shell h1,.ml-shell h2{font-family:Georgia,serif;font-weight:400;line-height:1.14;letter-spacing:-.027em}.ml-shell h1{font-size:30px;margin:0 0 18px}.ml-shell h2{font-size:24px;margin:1px 0 14px}.ml-shell .ml-kicker{color:var(--ds-ink-2);font-size:13px;margin-bottom:12px}
+.ml-lesson{margin-top:35px}.ml-shell .ml-intro{margin-bottom:16px}.ml-jump{text-decoration:none}.ml-refs a{color:var(--ds-ink);text-underline-offset:3px}.ml-back{display:inline-flex;align-items:center;margin-top:12px}.ml-shell a:focus-visible,.ml-shell summary:focus-visible{outline:2px solid var(--ds-ink);outline-offset:3px}
+@media(min-width:700px){.ml-shell{padding:36px;max-width:832px}.ml-shell h1{font-size:38px}}
+
+</style></head>
+<body><main class="ml-shell" id="top" tabindex="-1"><header><h1>Missing Lessons</h1><p class="ml-kicker">Developer basics · 3 short lessons</p><p>Learn the commands that help you find your files, save your work and run a Python project.</p></header><nav class="ml-index" aria-label="Lessons">
+<a class="ml-jump" href="#git"><span class="ml-num">01</span><span><strong>Git and GitHub</strong><small>Save a change and share it for review.</small></span><span aria-hidden="true" class="ml-arrow">↓</span></a>
+<a class="ml-jump" href="#terminal"><span class="ml-num">02</span><span><strong>Command line operations</strong><small>Find, copy and rename files from a terminal.</small></span><span aria-hidden="true" class="ml-arrow">↓</span></a>
+<a class="ml-jump" href="#python"><span class="ml-num">03</span><span><strong>env, venv and uv</strong><small>Set a value, isolate packages and run a Python project.</small></span><span aria-hidden="true" class="ml-arrow">↓</span></a>
+</nav>
+<section id="git" class="ml-lesson" tabindex="-1" aria-labelledby="git-title">
+<p class="ml-kicker">Lesson 01</p>
+<h2 id="git-title">Git and GitHub</h2>
+<p class="ml-intro">Git records changes to files. GitHub hosts Git repositories online so people can share and review them. A repository is a project plus its history.</p>
+<div class="ml-step">
+<h3>Save a local checkpoint</h3>
+<p>Start in a new folder containing a file named notes.txt. If Git asks who you are, set your Git name and email before committing.</p>
+<div class="ml-examples">
+<div class="ml-code"><div class="ml-label">Terminal</div><pre><code>git init
+git status
+git add notes.txt
+git diff --staged
+git commit -m &quot;Add first notes&quot;
+git log --oneline</code></pre></div>
+</div>
+<p class="ml-result">git add stages the file (selects it for the next commit). git diff --staged shows what will be saved. git commit records that snapshot on your computer.</p>
+</div>
+<div class="ml-step">
+<h3>Share a change on GitHub</h3>
+<p>On GitHub, create a practice repository with a README. Copy its HTTPS URL from Code, then replace REPO-URL below. Run from the folder where you want the clone. After switching branches, edit and save README.md in the cloned folder.</p>
+<div class="ml-examples">
+<div class="ml-code"><div class="ml-label">Clone, then make a branch</div><pre><code>git clone REPO-URL practice-repo
+cd practice-repo
+git switch -c add-notes</code></pre></div>
+<div class="ml-code"><div class="ml-label">After editing README.md</div><pre><code>git status
+git add README.md
+git commit -m &quot;Update README&quot;
+git push -u origin add-notes</code></pre></div>
+</div>
+<p class="ml-result">A branch lets you work without changing main. Push uploads your commits. On GitHub, open a pull request from add-notes into main to review the change before merging. You need write access to push.</p>
+</div>
+<div class="ml-practice"><h3>Try it</h3>
+<p>Which command saves a snapshot locally? Which command uploads it?</p>
+<details><summary>Show answer</summary>
+<p>git commit saves it locally. git push uploads commits to GitHub.</p>
+</details></div><div class="ml-refs" aria-label="Further reading">
+<a href="https://git-scm.com/docs/gittutorial" target="_blank" rel="noopener noreferrer">Git tutorial</a>
+<a href="https://docs.github.com/en/get-started/using-github/hello-world" target="_blank" rel="noopener noreferrer">GitHub Hello World</a>
+</div></section>
+<section id="terminal" class="ml-lesson" tabindex="-1" aria-labelledby="terminal-title">
+<p class="ml-kicker">Lesson 02</p>
+<h2 id="terminal-title">Command line operations</h2>
+<p class="ml-intro">A terminal runs a shell that takes typed commands. Most file commands start in your current folder. Check where you are before moving or deleting anything.</p>
+<div class="ml-step">
+<h3>Make a practice folder</h3>
+<p>Start in a folder you can write to. Run these lines in order. The last line creates hello.txt with the text Hello.</p>
+<div class="ml-examples">
+<div class="ml-code"><div class="ml-label">macOS / Linux or PowerShell</div><pre><code>mkdir cli-practice
+cd cli-practice
+echo Hello &gt; hello.txt</code></pre></div>
+</div>
+<p class="ml-result">cd changes folders. The &gt; operator writes output to a file and overwrites it if it already exists.</p>
+</div>
+<div class="ml-step">
+<h3>Look, copy, rename, read</h3>
+<p>Pick the block for your shell. Both blocks leave the original hello.txt in place.</p>
+<div class="ml-examples">
+<div class="ml-code"><div class="ml-label">macOS / Linux</div><pre><code>pwd
+ls
+cp hello.txt copy.txt
+mv copy.txt greeting.txt
+cat greeting.txt</code></pre></div>
+<div class="ml-code"><div class="ml-label">Windows PowerShell</div><pre><code>Get-Location
+Get-ChildItem
+Copy-Item hello.txt copy.txt
+Move-Item copy.txt greeting.txt
+Get-Content greeting.txt</code></pre></div>
+</div>
+<p class="ml-result">The last command prints Hello. Use cd .. to go up one folder. Put quotes around paths with spaces, for example cd &quot;My Project&quot;.</p>
+</div>
+<div class="ml-practice"><h3>Try it</h3>
+<p>List your files again. Which two files should you see?</p>
+<details><summary>Show answer</summary>
+<p>hello.txt and greeting.txt. copy.txt no longer exists because you renamed it.</p>
+</details></div><div class="ml-refs" aria-label="Further reading">
+<a href="https://www.gnu.org/software/coreutils/manual/html_node/index.html" target="_blank" rel="noopener noreferrer">GNU Coreutils manual</a>
+<a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/set-location?view=powershell-7.5" target="_blank" rel="noopener noreferrer">PowerShell: Set-Location</a>
+</div></section>
+<section id="python" class="ml-lesson" tabindex="-1" aria-labelledby="python-title">
+<p class="ml-kicker">Lesson 03</p>
+<h2 id="python-title">env, venv and uv</h2>
+<p class="ml-intro">An environment variable is a setting your program can read. A virtual environment is a project-specific Python setup. uv can manage that setup and the project&#x27;s dependencies for you.</p>
+<div class="ml-step">
+<h3>env: pass a setting to Python</h3>
+<p>Set APP_MODE in your terminal, then run Python from the same terminal. Use python3 if your system calls it that (or py on Windows).</p>
+<div class="ml-examples">
+<div class="ml-code"><div class="ml-label">macOS / Linux</div><pre><code>export APP_MODE=dev</code></pre></div>
+<div class="ml-code"><div class="ml-label">Windows PowerShell</div><pre><code>$env:APP_MODE = &#x27;dev&#x27;</code></pre></div>
+<div class="ml-code"><div class="ml-label">Either shell</div><pre><code>python -c &quot;import os; print(os.getenv(&#x27;APP_MODE&#x27;))&quot;</code></pre></div>
+</div>
+<p class="ml-result">This prints dev. A .env file is a text file of settings such as APP_MODE=dev; creating it alone does not load it. If .env contains secrets, add it to .gitignore before staging and never commit it.</p>
+</div>
+<div class="ml-step">
+<h3>venv: isolate Python packages</h3>
+<p>With Python installed, create and activate .venv in a practice project folder. Then install a package inside it.</p>
+<div class="ml-examples">
+<div class="ml-code"><div class="ml-label">macOS / Linux</div><pre><code>python3 -m venv .venv
+source .venv/bin/activate</code></pre></div>
+<div class="ml-code"><div class="ml-label">Windows PowerShell</div><pre><code>py -m venv .venv
+.\.venv\Scripts\Activate.ps1</code></pre></div>
+<div class="ml-code"><div class="ml-label">After activation</div><pre><code>python -m pip install requests
+deactivate</code></pre></div>
+</div>
+<p class="ml-result">The package is installed into this project&#x27;s environment. deactivate returns you to the normal shell setup. Do not commit the .venv directory.</p>
+</div>
+<div class="ml-step">
+<h3>uv: let the tool manage your project</h3>
+<p>With uv installed, start in a parent folder. This is a separate example from venv. It creates a new project named uv-demo.</p>
+<div class="ml-examples">
+<div class="ml-code"><div class="ml-label">Terminal</div><pre><code>uv init uv-demo
+cd uv-demo
+uv add requests
+uv run python -c &quot;import requests; print(&#x27;OK&#x27;)&quot;</code></pre></div>
+</div>
+<p class="ml-result">uv creates and uses the project&#x27;s .venv without manual activation. pyproject.toml lists dependencies; uv.lock records the exact resolved versions. Commit both, not .venv.</p>
+</div>
+<div class="ml-practice"><h3>Try it</h3>
+<p>Where would you put a local setting: .env, .venv or uv.lock?</p>
+<details><summary>Show answer</summary>
+<p>.env can hold the setting, but your program or tool must load the file. .venv holds the Python environment. uv.lock records resolved dependencies.</p>
+</details></div><div class="ml-refs" aria-label="Further reading">
+<a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables?view=powershell-7.6" target="_blank" rel="noopener noreferrer">PowerShell environment variables</a>
+<a href="https://docs.python.org/3/library/venv.html" target="_blank" rel="noopener noreferrer">Python venv</a>
+<a href="https://docs.astral.sh/uv/guides/projects/" target="_blank" rel="noopener noreferrer">uv project guide</a>
+</div></section>
+<a class="ml-back" href="#top">Back to the lessons ↑</a></main></body></html>
